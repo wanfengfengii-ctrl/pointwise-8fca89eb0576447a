@@ -1,0 +1,10 @@
+{
+  "draft": "evening",
+  "desk": "studio",
+  "base": {"A": 5, "B": 15},
+  "actions": [
+    {"id": "a_fade", "beat": 0, "channel": "A", "kind": "fade", "target": 85, "duration": 4},
+    {"id": "b_set", "beat": 2, "channel": "B", "kind": "set", "target": 35},
+    {"id": "a_return", "beat": 3, "channel": "A", "kind": "release"}
+  ]
+}

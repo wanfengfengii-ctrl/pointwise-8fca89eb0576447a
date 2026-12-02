@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "web",
+  "setup": [["python3", "-B", "-m", "desk.application", "init"]],
+  "start": ["python3", "-B", "-m", "desk.application", "serve", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}"],
+  "readiness_path": "/",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "desk.application", "demo"]
+}

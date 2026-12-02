@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "studio", "kind": "classroom",
+    "channels": [
+      {"channel": "A", "role": "面光", "low": 0, "high": 100, "baseline": 0},
+      {"channel": "B", "role": "侧光", "low": 0, "high": 100, "baseline": 15}
+    ]
+  },
+  {
+    "desk": "annex", "kind": "classroom",
+    "channels": [
+      {"channel": "A", "role": "面光", "low": 0, "high": 100, "baseline": 20},
+      {"channel": "B", "role": "侧光", "low": 0, "high": 100, "baseline": 25}
+    ]
+  },
+  {
+    "desk": "solo", "kind": "classroom",
+    "channels": [
+      {"channel": "A", "role": "面光", "low": 0, "high": 100, "baseline": 0}
+    ]
+  }
+]

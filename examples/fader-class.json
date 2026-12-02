@@ -1,0 +1,11 @@
+{
+  "draft": "fader-class",
+  "desk": "studio",
+  "base": {"A": 5, "B": 15},
+  "actions": [
+    {"id": "a0", "beat": 0, "channel": "A", "kind": "set", "target": "71/2"},
+    {"id": "a1", "beat": 1, "channel": "A", "kind": "set", "target": "131/2"},
+    {"id": "b1", "beat": 1, "channel": "B", "kind": "set", "target": 35},
+    {"id": "a2", "beat": 2, "channel": "A", "kind": "set", "target": 80}
+  ]
+}
