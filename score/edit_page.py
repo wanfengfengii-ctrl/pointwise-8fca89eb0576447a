@@ -4,9 +4,15 @@ from score.drafts import get_current_proof, save_preview
 
 
 def render_samples(numbered_beats, caption):
+    def origin(sample):
+        if sample.controller == 'fader':
+            return f'推杆（挡 {sample.gear}）'
+        return sample.action_id or ''
+
     return table(caption, ('拍', '灯道', '亮度', '原动作号'), (
-        row((beat, sample.channel, encode_level(sample.level), sample.action_id or ''),
-            beat=beat, channel=sample.channel)
+        row((beat, sample.channel, encode_level(sample.level), origin(sample)),
+            beat=beat, channel=sample.channel,
+            **({'controller': 'fader', 'gear': sample.gear} if sample.controller == 'fader' else {}))
         for beat, samples in numbered_beats
         for sample in samples
     ))

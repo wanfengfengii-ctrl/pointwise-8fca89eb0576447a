@@ -11,13 +11,21 @@ def _source_cell(source):
     return f'<td><a href="{text(source.href)}"{markers}>{text(action.action_id)}（拍 {action.beat}）</a></td>'
 
 
+def _actual_source_cell(row, actual_source):
+    if row.actual is not None and row.actual.controller == 'fader':
+        markers = data_attrs(controller='fader', gear=row.actual.gear)
+        return f'<td{markers}>{text(f"推杆（挡 {row.actual.gear}）")}</td>'
+    return _source_cell(actual_source)
+
+
 def _review_row(row, planned_source, actual_source):
     marker = data_attrs(beat=row.beat, channel=row.planned.channel, status=row.status)
     actual = encode_level(row.actual.level) if row.actual is not None else ''
     difference = encode_level(row.difference) if row.difference is not None else ''
     body = cells((row.beat, row.planned.channel, '已练' if row.actual is not None else '欠练',
                   encode_level(row.planned.level), actual, difference))
-    return (f'<tr{marker}>{body}{_source_cell(planned_source)}{_source_cell(actual_source)}</tr>')
+    return (f'<tr{marker}>{body}{_source_cell(planned_source)}'
+            f'{_actual_source_cell(row, actual_source)}</tr>')
 
 
 def render_history(history=None):

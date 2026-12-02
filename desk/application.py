@@ -8,8 +8,11 @@ from urllib.parse import parse_qsl, urlsplit
 
 from desk.advance import perform_beat
 from desk.base_levels import init_base_schema, read_base_levels, set_base_level
+from desk.fader import init_fader_schema
 from desk.receipts import init_receipt_schema
-from desk.run_page import render_base, render_load, render_run, submit_base, submit_load, submit_perform
+from desk.run_page import (
+    render_base, render_load, render_run, submit_base, submit_fader, submit_load, submit_perform,
+)
 from desk.runs import init_run_schema, load_release
 from desk.store import BadInput, NotFound, Problem, connect, transaction
 from desk.web import form_int, page
@@ -34,6 +37,7 @@ def _create_schema(connection):
     init_run_schema(connection)
     init_base_schema(connection)
     init_receipt_schema(connection)
+    init_fader_schema(connection)
 
 
 def initialize_example(database, sample_dir=EXAMPLES):
@@ -73,7 +77,7 @@ def _get(connection, path, fields):
     if path == '/release':
         return show_release(connection, _lookup_id(fields, 'release', '发行号'))
     if path == '/load':
-        return render_load(fields.get('desk', ''), fields.get('release', ''))
+        return render_load(connection, fields.get('desk', '').strip(), fields.get('release', '').strip())
     if path == '/run':
         run_id = _lookup_id(fields, 'run', '练习号')
         if run_id is None:
@@ -93,6 +97,7 @@ _POST = {
     '/publish': submit_publish,
     '/load': submit_load,
     '/perform': submit_perform,
+    '/fader': submit_fader,
     '/base': submit_base,
 }
 
@@ -113,9 +118,17 @@ def _error_page(connection, path, fields, error, writing):
             return render_preview(connection, fields.get('draft', '').strip(), message,
                                   desk_id=fields.get('desk', '').strip())
         if path == '/load':
-            return render_load(fields.get('desk', ''), fields.get('release', ''), message)
-        if path == '/perform' and error.status == 409:
-            return render_run(connection, form_int(fields, 'run', '练习号', minimum=1), message)
+            return render_load(connection, fields.get('desk', ''), fields.get('release', ''), message)
+        if path in ('/perform', '/fader'):
+            try:
+                run_id = form_int(fields, 'run', '练习号', minimum=1)
+            except BadInput:
+                run_id = None
+            if run_id is not None:
+                try:
+                    return render_run(connection, run_id, message)
+                except Problem:
+                    pass
         if path == '/base':
             return render_base(connection, fields.get('desk', '').strip(), message)
     return page('请求未办理', '<p><a href="/">返回业务入口</a></p>', message)

@@ -17,14 +17,23 @@ class LampSample:
     channel: str
     level: Fraction
     action_id: str | None
+    controller: str = 'score'
+    gear: int | None = None
 
     def to_data(self):
-        return [self.channel, encode_level(self.level), self.action_id]
+        data = [self.channel, encode_level(self.level), self.action_id]
+        if self.controller != 'score':
+            data.append([self.controller, self.gear])
+        return data
 
     @classmethod
     def from_data(cls, data):
-        channel, level, action_id = data
-        return cls(channel, decode_level(level), action_id)
+        channel, level, action_id = data[0], data[1], data[2]
+        if len(data) >= 4 and data[3] is not None:
+            controller, gear = data[3]
+        else:
+            controller, gear = 'score', None
+        return cls(channel, decode_level(level), action_id, controller, gear)
 
 
 @dataclass
